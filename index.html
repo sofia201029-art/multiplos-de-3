@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Teste Múltiplos de 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background: #f0f0f0;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+        }
+        #resultado {
+            font-size: 24px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>É múltiplo de 3?</h1>
+    
+    <input type="number" id="numero" placeholder="Digite um número">
+    <button onclick="verificar()">Verificar</button>
+    
+    <div id="resultado"></div>
+
+    <script>
+        function verificar() {
+            const input = document.getElementById("numero");
+            const resultado = document.getElementById("resultado");
+            
+            const num = Number(input.value); // converte para número
+            
+            if (input.value === "" || isNaN(num)) {
+                resultado.textContent = "Digite um número válido!";
+                resultado.style.color = "red";
+                return;
+            }
+            
+            if (num % 3 === 0) {
+                resultado.textContent = "É múltiplo de 3!";
+                resultado.style.color = "green";
+            } else {
+                resultado.textContent = "Não é múltiplo de 3.";
+                resultado.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
